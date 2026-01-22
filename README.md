@@ -68,7 +68,7 @@
 pip install -r requirements.txt
 python main.py
 # 在浏览器中访问：http://localhost:8000/
-# 在页面上输入网址：https://www.yicai.com/image/102660772.html
+# 在页面上输入网址：https://www.163.com/dy/article/KJQL1TNQ05346RC6.html
 ```
 
 ## 一些思考

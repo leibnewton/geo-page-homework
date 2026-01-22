@@ -15,8 +15,8 @@ async def home(request: Request):
     return templates.TemplateResponse("index.html", {"request": request})
 
 
-@router.post("/access")
-async def access_page(url: str = Form(...), access_type: str = Form(...)):
+@router.get("/access")
+async def access_page(url: str, access_type: str = "normal"):
     """
     处理页面访问请求
     - 普通访问：返回原始页面

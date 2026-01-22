@@ -31,12 +31,12 @@ class PageParser:
             title = title_tag.get_text().strip() if title_tag else "无标题"
 
             # 尝试从meta标签中获取描述
-            meta_desc = soup.find('meta', attrs={'name': 'description'})
-            if meta_desc and meta_desc.get('content'):
-                content = meta_desc.get('content')
-            else:
-                # 提取正文内容
-                content = self._extract_content(soup)
+            # meta_desc = soup.find('meta', attrs={'name': 'description'})
+            # if meta_desc and meta_desc.get('content'):
+            #     content = meta_desc.get('content')
+            # else:
+            # 提取正文内容
+            content = self._extract_content(soup)
 
             # 提取图片信息
             images = self._extract_images(soup, url)
@@ -82,7 +82,7 @@ class PageParser:
                         content_parts.append(text)
                 
                 if content_parts:
-                    return "\n".join(content_parts[:5])  # 返回前5个段落
+                    return "\n".join(content_parts)  # 返回前5个段落
         
         # 如果没有找到特定的内容区域，则从body标签中提取
         body = soup.find('body')
@@ -101,7 +101,7 @@ class PageParser:
                     content_parts.append(text)
             
             if content_parts:
-                return "\n".join(content_parts[:5])
+                return "\n".join(content_parts)
         
         return "未找到正文内容"
 
