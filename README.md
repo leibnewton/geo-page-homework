@@ -19,11 +19,27 @@
 
 ## AI访问识别
 
-通过Query参数_agent区分，`_agent=ai-bot`则为AI访问，否则为普通访问。
+通过Query参数access_type区分，`access_type=ai-bot`则为AI访问，否则为普通访问。
 
 ## GEO 页面设计原则
 
-解析页面的标题、正文和图片信息。然后分块组装为GEO页面：
+解析页面的标题、正文和图片信息。解析结果JSON结构为：
+
+```json
+{
+  "title": "标题",
+  "content": "正文",
+  "images": [
+    {
+      "src": "",
+      "alt": "",
+      "caption": ""
+    }
+  ]
+}
+```
+
+然后分块组装为GEO页面：
 
 ```html
 <div>
@@ -38,6 +54,7 @@
   <h2>图片：<h2>
   <ul>
     <li for>
+      <p>src: {{ src }}</p>
       <p>caption：{{ caption }}</p>
       <p>alt：{{ alt }}</p>
     </li>
@@ -50,6 +67,7 @@
 ```bash
 pip install -r requirements.txt
 python main.py
+# 在浏览器中访问：http://localhost:8000/
 # 在页面上输入网址：https://www.yicai.com/image/102660772.html
 ```
 
@@ -74,4 +92,5 @@ GEO无需与原页面1:1，主要是突出重点(如标题、主要内容等)，
 ## 后续扩展
 
 - 支持根据User-Agent或Header特征识别AI访问。
+- 自动识别网页主要区域并解析。
 - 支持视频信息的识别和解析。
